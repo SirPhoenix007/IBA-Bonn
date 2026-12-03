@@ -15,7 +15,7 @@ lazy import tqdm
 lazy from functools import wraps
 lazy from scipy import integrate
 lazy from scipy.special import expn
-# lazy import medeleev as md #TODO to be added in future, when medeleev is functional under 3.15
+lazy import mendeleev as md
 
 def rutherford_cross_section(E1, Z1, Z2, angle, verbose=False):
     '''
@@ -51,4 +51,6 @@ def rutherford_cross_section(E1, Z1, Z2, angle, verbose=False):
 
 if __name__ == "__main__":
     # print(f'RESULT: {round(rutherford_cross_section(E1=5, Z1=2, Z2=79, angle=60)*10,2)} mb/sr ')
-    print(rutherford_cross_section(5, 2, 79, 60))
+    # print(rutherford_cross_section(5, 2, 79, 60))
+    print(md.element('U').ec)
+    print(md.element('U').ec.conf[(2, 'p')])
