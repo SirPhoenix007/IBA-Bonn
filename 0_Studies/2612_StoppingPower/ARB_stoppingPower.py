@@ -59,6 +59,7 @@ kappa = 0.6 * (3*np.pi / (8*np.sqrt(2))) ** (2/3) #Jensen (1a)
 ELC = 1.602E-19
 ME = 9.109E-31
 EPS0 = 8.854E-12
+HBAR = 1.054572E-34
 
 def P0(c1):
     '''
@@ -148,7 +149,7 @@ def ARB_F_function(r, eta, chi, E1, Z1, Z2, N2):
     
     prefactor = 4*np.pi*BOHR_RADIUS / (V_ZERO * Z2**2)
     x, v1 = x_parameter(Z1, Z2, E1)
-    integration = integrate.quad(lambda:r, r**2 * omega_0(r, chi, Z2, N2)[0] * omega_0(r, chi, Z2, N2)[1] * I_ARB(xi=eta*r*omega_0(r, chi, Z2, N2)/v1))
+    integration = integrate.quad(lambda r: r**2 * omega_0(r, chi, Z2, N2)[0] * omega_0(r, chi, Z2, N2)[1] * I_ARB(xi=eta*r*omega_0(r, chi, Z2, N2)/v1))
     
     return prefactor * integration
 
@@ -157,15 +158,24 @@ def ARB_F_function(r, eta, chi, E1, Z1, Z2, N2):
 #########
 
 def BB_L_function(r, chi, E1, Z1, Z2, N2):
+    
+    C = 1
     x, _ = x_parameter(Z1, Z2, E1)
     first_term = np.log(4*RYDBERG*x / CHI_L*K_LJ)
     
     c1, lam = lambda_calculation(Z2,N2)
     rLJ = rho_LJ(r, N, c1, lam)
     W0 = chi * np.sqrt(rLJ*ELC**2/(EPS0*ME))
-    #TODO r_c cutoff -> integration term -> BB-term -> L-function done.
     
-    second_term = 0
+    rho_c = (ME/(4*np.pi*chi**2*ELC**2))*(4*RYDBERG*x*Z2/(C*HBAR))
+    rLJ_c, R = 0, 1e-3
+    while rLJ_c < rho_c:
+        rLJ_c = rho_LJ(R, N, c1, lam)
+        R += 1e-4
+    
+    print(f'r_c = {R}')
+ 
+    second_term = (4*np.pi)/Z2 * integrate.quad(lambda r: r**2 * rho_LJ(r, N, c1, lam) * np.log(4*RYDBERG*x / (HBAR*chi * np.sqrt(rho_LJ(r, N, c1, lam)*ELC**2/(EPS0*ME)))/Z2), 0, R)
     
     return first_term - second_term
 
