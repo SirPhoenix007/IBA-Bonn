@@ -8,8 +8,9 @@ lazy import time
 lazy import tqdm
 lazy import math
 lazy import mendeleev as md
-lazy from functools import wraps
+lazy from functools import wraps, lru_cache
 lazy from scipy import integrate
+lazy from scipy import optimize
 lazy import scipy.special as scsp
 
 '''
@@ -20,6 +21,9 @@ Sannikov_1958.pdf -> (3)
 Jensen_1932.pdf -> (4)
 Lenz_1932.pdf -> (5)
 Ashley_1973.pdf -> (6)
+Lindhard_1964.pdf -> (7)
+Rousseau_1970.pdf -> (8)
+Ziegler_1974.pdf -> (9)
 '''
 
 #INDEX 1: PROJECTILE
@@ -27,11 +31,12 @@ Ashley_1973.pdf -> (6)
 
 V_ZERO = 2.19*1e6
 BOHR_RADIUS = 0.0529e-9
-MYSTIC_CONSTANT = 0.8853
+MYSTIC_CONSTANT = 0.8853 #Thomas-Fermi constant
 RYDBERG = 13.6 #eV
 K_LJ = 7.583 #eV
-K_B = 9.76 #eV
-CHI_L = K_B/K_LJ
+
+def k_B(Z2):
+    return 9.76*(1 + 6.02*(Z2**(-1.19)))
 
 def x_parameter(Z1:int, Z2:int, E1:float):
     '''
@@ -121,73 +126,118 @@ def rho_LJ(r, N, c1, lambda_value):
 #########
 # ARB Correction Term
 #########
+E_H = 2*RYDBERG          # Hartree in eV
+A0_M = 5.29177e-11       # m
+U_ME = 1822.888          # electron masses per u
+N_A = 6.02214e23
+
+lambda_calculation = lru_cache(maxsize=None)(lambda_calculation)
+
 
 def I_ARB(xi):
     '''
     Polarization function analytically derived by Fernandez-Varea et al. (2), describring what is needed in (1)
     and also in PSS correction of ECPSSR of Lapicki and Brandt.(Crazy, I know.)
+    (claude) -> using exponentially scaled versions to cope with overflow
     '''
-    
-    I1 = np.pi * (-xi*scsp.k1(2*xi) * (scsp.k0(xi)*scsp.i0(xi) + scsp.k1(xi)*scsp.i0(xi)) + 2*xi * scsp.k0(2*xi)*scsp.k1(xi)*scsp.i0(xi))
-    I2 = np.pi * (2*xi*scsp.k1(2*xi) * scsp.k0(xi)*scsp.i0(xi) - scsp.k0(2*xi))
-    return I1 + I2
+    k0, k1, i0, i1 = scsp.k0e(xi), scsp.k1e(xi), scsp.i0e(xi), scsp.i1e(xi)
+    K0, K1 = scsp.k0e(2*xi), scsp.k1e(2*xi)
 
-def omega_0(r, chi, Z2, N2):
+    return np.pi*np.exp(-2*xi)*(xi*K1*(k0*i0 - k1*i1) + K0*(2*xi*k1*i0 - 1))
+
+def omega_0(rho, chi):
     '''
     That one fella from between eq. 11 and 12 in (1), how I hate him.
     '''
-    
-    c1, lam = lambda_calculation(Z2,N2)
-    rLJ = rho_LJ(r, N, c1, lam)
-    return chi * np.sqrt(rLJ*ELC**2/(EPS0*ME)), rLJ
+    return chi*np.sqrt(4*np.pi*rho)
+    # c1, lam = lambda_calculation(Z2,N2)
+    # rLJ = rho_LJ(r, N, c1, lam)
+    # return chi * np.sqrt(4*np.pi*rLJ), rLJ
 
-def ARB_F_function(r, eta, chi, E1, Z1, Z2, N2):
+def radial_integral(g, Z2, s_max=200):
     '''
-    F-function from eq. 14 (1)
+    eq.14 in (1) with g(rho, r) being handed to this function.
+    4*pi * int r^2 rho g(rho, r) dr, with r = lambda*s^2
     '''
-    #TODO w = eta*chi*Z2^(1/6)/x^.5 -> v1 implementation nach notizen.
-    
-    prefactor = 4*np.pi*BOHR_RADIUS / (V_ZERO * Z2**2)
-    x, v1 = x_parameter(Z1, Z2, E1)
-    integration = integrate.quad(lambda r: r**2 * omega_0(r, chi, Z2, N2)[0] * omega_0(r, chi, Z2, N2)[1] * I_ARB(xi=eta*r*omega_0(r, chi, Z2, N2)/v1))
-    
-    return prefactor * integration
+    c1, lam = lambda_calculation(Z2, Z2)
+    def f(s):
+        r = lam*s*s
+        rho = rho_LJ(r, Z2, c1, lam)
+        return 4*np.pi*r*r*rho*g(rho, r) * 2*lam*s
+    return integrate.quad(f, 0, s_max, limit=200)[0]
+
+def ARB_F_function(v1, Z2, eta, chi):      # eq. 14
+    def g(rho, r):
+        w0 = omega_0(rho, chi)
+        return w0*I_ARB(eta*r*w0/v1)
+    return radial_integral(g, Z2) / Z2**2
+
 
 #########
 # Bethe-Bloch Term incl. stat. approx.
 #########
+def BB_L_function(v1, Z2, chi, C=1.0):     # eq. 13
+    c1, lam = lambda_calculation(Z2, Z2)
+    two_v2 = 2*v1**2                             # = 4*Ry*x*Z2 in Hartree
+    s_c = optimize.brentq(lambda s: omega_0(rho_LJ(lam*s*s, Z2, c1, lam), chi) - two_v2/C, 1e-6, 60)
+    shell = radial_integral(lambda rho, r: np.log(two_v2/omega_0(rho, chi)), Z2, s_c) / Z2
+    return np.log(two_v2/(Z2*chi*K_LJ/E_H)) - shell
 
-def BB_L_function(r, chi, E1, Z1, Z2, N2):
+#########
+# Stopping Power Calculation
+#########
+
+
+def stopping_power(E_MeV, Z1, M1, Z2, M2, density, eta):   # eq. 12
+    '''
+    E_MeV: total kinetic energy;
+    M in u; density in g/cm^3;
+    returns keV/um
+    '''
+    v1 = np.sqrt(2*E_MeV*1e6/E_H / (M1*U_ME))
+    x = v1**2/Z2
     
-    C = 1
-    x, _ = x_parameter(Z1, Z2, E1)
-    first_term = np.log(4*RYDBERG*x / CHI_L*K_LJ)
+    n2 = density*1e6*N_A/M2 * A0_M**3            # atoms per a0^3
     
-    c1, lam = lambda_calculation(Z2,N2)
-    rLJ = rho_LJ(r, N, c1, lam)
-    W0 = chi * np.sqrt(rLJ*ELC**2/(EPS0*ME))
-    
-    rho_c = (ME/(4*np.pi*chi**2*ELC**2))*(4*RYDBERG*x*Z2/(C*HBAR))
-    rLJ_c, R = 0, 1e-3
-    while rLJ_c < rho_c:
-        rLJ_c = rho_LJ(R, N, c1, lam)
-        R += 1e-4
-    
-    print(f'r_c = {R}')
- 
-    second_term = (4*np.pi)/Z2 * integrate.quad(lambda r: r**2 * rho_LJ(r, N, c1, lam) * np.log(4*RYDBERG*x / (HBAR*chi * np.sqrt(rho_LJ(r, N, c1, lam)*ELC**2/(EPS0*ME)))/Z2), 0, R)
-    
-    return first_term - second_term
+    chi_L = k_B(Z2)/K_LJ
+    ETA_0 = eta
+    if Z2 < 13:
+        eta_F = ETA_0*(1.23 + 0.717*Z2**(-1))
+    if Z2 >= 13:
+        eta_F = ETA_0*(0.8/1.29)*(1 + 6.02*Z2**(-1.19))
+    L = BB_L_function(v1, Z2, chi=chi_L) + Z1/np.sqrt(Z2)*ARB_F_function(v1, Z2, eta_F, chi=1.3)/x**1.5
+    S_au = 4*np.pi*Z1**2*n2*Z2/v1**2 * L         # Hartree per a0
+    return S_au*E_H/A0_M * 1e-9
+
+def check_alpha_in_Si(E0=1.0, d_um=1.0, Z2=14):
+    ETA_0 = 2.5
+    if Z2 < 13:
+        eta_F = ETA_0*(1.23 + 0.717*Z2**(-1))
+    if Z2 >= 13:
+        eta_F = ETA_0*(0.8/1.29)*(1 + 6.02*Z2**(-1.19))
+    S = lambda E: stopping_power(E, 2, 4.001506, 14, 28.085, 2.329, ETA_0)
+    sol = integrate.solve_ivp(lambda z, E: [-S(E[0])*1e-3], (0, d_um), [E0], rtol=1e-6) #initial value problem
+    E_out = sol.y[0, -1]
+    print(f"{eta_F}: S({E0} MeV) = {S(E0):.0f} keV/um = {S(E0)*10/2.329:.1f} MeV cm^2/g, "
+          f"E_out = {E_out:.3f} MeV, loss = {(E0-E_out)*1e3:.0f} keV")
+
+#TODO QM radial electron wavefunction implementation (rerun ARB) -> also plot difference between rho_LJ and rho_qm
+#TODO Ziegler, Rousseau, Lindhard/Winther implementation for low-energy particles
+#TODO try to produce the Ziegler polynomial coefficients (compare Claude session "ARB stopping power code review")
+#TODO produce a plot for two or three elements showcasing the results with errors comparing to NIST data (each for protons and alphas, but start with alphas)
+#TODO effective charge of the moving ion?
 
 if __name__ == "__main__":
-    #Test K+ Jensen Values
-    Z = 37
-    N = 37
-    c1, L = lambda_calculation(Z,N)
-    s = np.linspace(1e-6, 40, 400001) # s = x = sqrt(r/lambda)
-    r = L * s**2
-    total_Q = integrate.quad(lambda r: 4 * np.pi * r**2 * rho_LJ(r, N, c1, L), s[0], s[-1])
-    print(total_Q)
-    plt.plot(r, 4*np.pi*r**2*rho_LJ(r, N, c1, L)) #x-axis: r in a_0, y-axis in electrons/a_0
-    plt.xlim(-0.1,6)
-    plt.show()
+    # #Test K+ Jensen Values
+    # Z = 37
+    # N = 37
+    # c1, L = lambda_calculation(Z,N)
+    # s = np.linspace(1e-6, 40, 400001) # s = x = sqrt(r/lambda)
+    # r = L * s**2
+    # total_Q = integrate.quad(lambda r: 4 * np.pi * r**2 * rho_LJ(r, N, c1, L), s[0], s[-1])
+    # print(total_Q)
+    # plt.plot(r, 4*np.pi*r**2*rho_LJ(r, N, c1, L)) #x-axis: r in a_0, y-axis in electrons/a_0
+    # plt.xlim(-0.1,6)
+    # plt.show()
+    check_alpha_in_Si(E0=30.0)
+    # print(602.3/579.7)
