@@ -1,0 +1,10 @@
+Box, Slot, Country, Variety, Process, Weight, Name, Roaster, Note
+1, "A1", "India", 0, "Monsooned", 4.87, "Indien Malabar Monsun", "Berliner Kaffeerösterei", "evtl. Äthiopien Yirgacheffe/Kolumbien La Claudina"
+1, "B1", "Columbia", 0, "-", 4.91, "Kolumbien La Claudina", "Berliner Kaffeerösterei", "evtl. Äthiopien Yirgacheffe/Indien Malabar Monsun"
+1, "C1", "Ethiopia", 0, "-", 4.71, "Äthiopien Yirgacheffe", "Berliner Kaffeerösterei", "evtl. Kolumbien La Claudina/Indien Malabar Monsun"
+1, "A2", "Mexico", 0, "-", 5.37, "Mexiko SHG Siltepec de Jaguar", "Berliner Kaffeerösterei", "needs reweighing"
+1, "B2", "Honduras", 0, "-", 5.03, "Honduras Perlbohne", "Berliner Kaffeerösterei", "needs reweighing"
+1, "C2", "Ethiopia", 0, "-", 5.26, "Äthiopien Bench Maji BIO", "Berliner Kaffeerösterei"
+1, "A3", "Columbia", "Castillo", "Anaerobic Cherry", 7.10, "Santa Monica Cherry Anaerobic", "Gringo Nordic Roaster"
+1, "B3", "Brasil", 0, "-", 5.43, "Corsini Brasil", "Corsini"
+1, "C3", "Zimbabwe", 0, "-", 5.71, "Zimbabwe AAA+", "Berliner Kaffeerösterei"
