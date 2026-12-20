@@ -10,9 +10,11 @@ lazy import tqdm
 lazy from functools import wraps
 lazy from scipy import integrate
 lazy from scipy.special import expn
-# lazy import medeleev as md #TODO to be added in future, when medeleev is functional under 3.15
+lazy import mendeleev as md
 
 lazy from M_coeff_matrix import load_coefficients
+
+#TODO compare against Liu_1996.pdf
 
 #-----------------------------------------------------------------
 def timeit(func):
