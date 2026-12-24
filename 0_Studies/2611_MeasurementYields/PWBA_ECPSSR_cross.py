@@ -316,6 +316,81 @@ def form_factor_F_WM3(W:float, Q:float, n:float, **kwargs):
             exponent = np.log1p(-4/3 * t / (Q + (t + 1/3) ** 2)) / t
         
         return 2/3 * third_term * np.exp(exponent) * coefficient_term
+
+
+def form_factor_F_WM4(W:float, Q:float, n:float, **kwargs):
+    '''
+    |F_W,M'_3d(Q)|^2 ------- Choi 1973a
+    '''
+    
+    C_3d, pow_3d = kwargs['C_3d'], kwargs['pow_3d']
+    
+    if W > ((1/(n**2)) + 1e-12):
+        k = np.sqrt(W - 1.0/(n**2))
+        
+        prefactor = 128*Q / (27 * (1 - np.exp(-2 * np.pi / k)))
+        second_term = np.exp(-(2 / k) * np.arctan2(2/3 * k, Q - k**2 + 1/9))
+        third_term = ((Q - k**2 + 1/9)**2 + 4/9*k**2)**7
+        # coefficient_term = 0
+        # for i in range(0,10):
+        #     for j in range(0,10):
+        #         coefficient_term += C_3s[j,i] * k**(2*i) * Q**j
+        C_3d_k = C_3d @ ((k**2) ** pow_3d)
+        coefficient_term = np.polyval(C_3d_k[::-1], Q)
+        return (prefactor * second_term / third_term) * coefficient_term
+    else:
+        t = np.sqrt(max(1/(n**2) - W, 0.0))
+        third_term = 128*Q / (27*((Q + t**2 + 1/9)**2 - 4/9*t**2)**7)
+        # coefficient_term = 0
+        # for i in range(0,10):
+        #     for j in range(0,10):
+        #         coefficient_term += C_3s[j,i] * ((-1)**i*t**(2*i)) * Q**j
+        C_3d_t = C_3d @ ((-t**2) ** pow_3d)
+        coefficient_term = np.polyval(C_3d_t[::-1], Q)
+            
+        if t < 1e-7:
+            exponent = -4/3 / (Q + 1/(n**2)) # TODO: check against Cohen_1985
+        else:
+            exponent = np.log1p(-4/3 * t / (Q + (t + 1/3) ** 2)) / t
+        
+        return 2/5 * third_term * np.exp(exponent) * coefficient_term
+
+def form_factor_F_WM5(W:float, Q:float, n:float, **kwargs):
+    '''
+    |F_W,M'_3d(Q)|^2 ------- Choi 1973a
+    '''
+    
+    C_3d, pow_3d = kwargs['C_3d'], kwargs['pow_3d']
+    
+    if W > ((1/(n**2)) + 1e-12):
+        k = np.sqrt(W - 1.0/(n**2))
+        
+        prefactor = 128*Q / (27 * (1 - np.exp(-2 * np.pi / k)))
+        second_term = np.exp(-(2 / k) * np.arctan2(2/3 * k, Q - k**2 + 1/9))
+        third_term = ((Q - k**2 + 1/9)**2 + 4/9*k**2)**7
+        # coefficient_term = 0
+        # for i in range(0,10):
+        #     for j in range(0,10):
+        #         coefficient_term += C_3s[j,i] * k**(2*i) * Q**j
+        C_3d_k = C_3d @ ((k**2) ** pow_3d)
+        coefficient_term = np.polyval(C_3d_k[::-1], Q)
+        return (prefactor * second_term / third_term) * coefficient_term
+    else:
+        t = np.sqrt(max(1/(n**2) - W, 0.0))
+        third_term = 128*Q / (27*((Q + t**2 + 1/9)**2 - 4/9*t**2)**7)
+        # coefficient_term = 0
+        # for i in range(0,10):
+        #     for j in range(0,10):
+        #         coefficient_term += C_3s[j,i] * ((-1)**i*t**(2*i)) * Q**j
+        C_3d_t = C_3d @ ((-t**2) ** pow_3d)
+        coefficient_term = np.polyval(C_3d_t[::-1], Q)
+            
+        if t < 1e-7:
+            exponent = -4/3 / (Q + 1/(n**2)) # TODO: check against Cohen_1985
+        else:
+            exponent = np.log1p(-4/3 * t / (Q + (t + 1/3) ** 2)) / t
+        
+        return 3/5 * third_term * np.exp(exponent) * coefficient_term
     
 #========^=======FORM FACTORS=======^========#
 
@@ -329,8 +404,14 @@ def g_correction_function(xi, edge):
         return (1 + 9*xi + 31*xi**2 + 98*xi**3 + 12*xi**4 + 25*xi**5 + 4.2*xi**6 + 0.515*xi**7)/(denominator**9)
     elif edge == 'L1':
         return (1 + 9*xi + 31*xi**2 + 49*xi**3 + 162*xi**4 + 63*xi**5 + 18*xi**6 + 1.97*xi**7)/(denominator**9)
-    elif edge == 'L2':
+    elif edge == 'L2' or edge == 'L3':
         return (1 + 10*xi + 45*xi**2 + 102*xi**3 + 331*xi**4 + 6.7*xi**5 + 58*xi**6 + 7.8*xi**7 + 0.888*xi**8)/(denominator**10)
+    elif edge == 'M1':
+        return (1 + 9*xi + 27.429*xi**2 + 87.019*xi**3 + 55.711*xi**4 + 172.337*xi**5 + 37.43*xi**6 + 4.39*xi**7)/(denominator**9)
+    elif edge == 'M2' or edge == 'M3':
+        return (1 + 10*xi + 45*xi**2 + 124.704*xi**3 + 103.048*xi**4 + 380.95*xi**5 + 86.702*xi**6 + 26.336*xi**7 + 2.541*xi**8)/(denominator**10)
+    elif edge == 'M4' or edge == 'M5':
+        return (1 + 12*xi + 66*xi**2 + 252.25*xi**3 + 87.954*xi**4 + 2258.971*xi**5 - 707.529*xi**6 + 531.119*xi**7 + 7.458*xi**8 + 12.921*xi**9 + 0.785*xi**10)/(denominator**12)
 
 def I_correction_function(x):
     if x <= 0.0:
@@ -345,7 +426,7 @@ def I_correction_function(x):
         return 0.0
     
 def h_correction_function(xi, theta, n, edge):
-    C_S = {'K':1.5, 'L1':1.5, 'L2':1.25, 'L3':1.25}
+    C_S = {'K':1.5, 'L1':1.5, 'L2':1.25, 'L3':1.25, 'M1':1.5, 'M2':25/18, 'M3': 25/18, 'M4':21/18, 'M5':21/18}
     return (2*n/(theta*xi**3) * I_correction_function(C_S[edge] * n / xi))
 
 def zeta_s(theta, xi, n, Z1, Z2, edge):
@@ -360,7 +441,7 @@ def zeta_s(theta, xi, n, Z1, Z2, edge):
 
 def Coulomb_defl(arg0, edge):
     
-    l2 = {'K': 0, 'L1': 0, 'L2': 1, 'L3': 1}
+    l2 = {'K': 0, 'L1': 0, 'L2': 1, 'L3': 1, 'M1': 0, 'M2': 1, 'M3': 1, 'M4': 2, 'M5': 2}
     nu = 10 + 2*l2[edge]
     return (9 + 2*l2[edge]) * expn(nu, arg0)
 
@@ -369,14 +450,17 @@ def rel_correction(xi, n, Z2, edge):
     
     if edge in ['K', 'L1']:
         ys = 0.4*(Z2s/137)**2 / (n*xi)
-    if edge in ['L2', 'L3']:
+        return np.sqrt(1 + 1.1*ys**2) + ys
+    elif edge in ['L2', 'L3']:
         ys = 0.15*(Z2s/137)**2 / xi
-        
-    return np.sqrt(1 + 1.1*ys**2) + ys
+        return np.sqrt(1 + 1.1*ys**2) + ys
+    elif edge in ['M1', 'M2', 'M3', 'M4', 'M5']:
+        return 1 #Liu_1996    
+    
 
 def f_corr_energy_loss(zeta, M1, E1, M, E_edge, edge):
     
-    l2 = {'K': 0, 'L1': 0, 'L2': 1, 'L3': 1}
+    l2 = {'K': 0, 'L1': 0, 'L2': 1, 'L3': 1, 'M1': 0, 'M2': 1, 'M3': 1, 'M4': 2, 'M5': 2}
     z = np.sqrt(1.0 - zeta * E_edge * M1 / (M * E1))
     nu = 9 + 2*l2[edge]
     
@@ -455,7 +539,9 @@ def sigma_PWBA(eta:float, theta:float, M:float, j2:float, Z1:int, Z2:int, n:int,
                         'L3': form_factor_F_WL3,
                         'M1': form_factor_F_WMs,
                         'M2': form_factor_F_WM2,
-                        'M3': form_factor_F_WM3,}
+                        'M3': form_factor_F_WM3,
+                        'M4': form_factor_F_WM4,
+                        'M5': form_factor_F_WM5}
     
     ff = FORM_FACTORS[edge]
     
@@ -469,6 +555,10 @@ def sigma_PWBA(eta:float, theta:float, M:float, j2:float, Z1:int, Z2:int, n:int,
         C_3p = load_coefficients(M_='3p')
         pow_3p = np.arange(9)
         f_PWBA = dW_integration_form_factor(eta, theta, M, n, ff, GL_points, GL_weights, **{'C_3p':C_3p, 'pow_3p':pow_3p})
+    elif edge in ['M4', 'M5']:
+        C_3d = load_coefficients(M_='3d')
+        pow_3d = np.arange(8)
+        f_PWBA = dW_integration_form_factor(eta, theta, M, n, ff, GL_points, GL_weights, **{'C_3d':C_3d, 'pow_3d':pow_3d})
     else:
         f_PWBA = dW_integration_form_factor(eta, theta, M, n, ff, GL_points, GL_weights)
     
@@ -530,4 +620,4 @@ def PWBA_ECPSSR_calculate(E1_MeV, M1_u:float, M2_u:float, Z1:int, Z2:int, edge:s
 
 
 if __name__ == "__main__":
-    print(PWBA_ECPSSR_calculate(E1_MeV=15, M1_u=xy.atomic_mass('H'), M2_u=xy.atomic_mass('Pu'), Z1=1, Z2=xy.atomic_number('Pu'), edge='L1', verbose=False))
+    print(PWBA_ECPSSR_calculate(E1_MeV=15, M1_u=xy.atomic_mass('H'), M2_u=xy.atomic_mass('Pu'), Z1=1, Z2=xy.atomic_number('Pu'), edge='M1', verbose=False))
