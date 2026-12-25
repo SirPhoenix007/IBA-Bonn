@@ -1,0 +1,255 @@
+{
+  "element": "Au",
+  "radial_coordinate": "r in Bohr radii (a0)",
+  "components": {
+    "P": "large radial Dirac component",
+    "Q": "small radial Dirac component"
+  },
+  "component_units": "a0^(-1/2)",
+  "normalization": "RADIAL convention: integral_0^infinity (P(r)^2 + Q(r)^2) dr = 1 for a normalized bound orbital",
+  "energy_unit": "Hartree (Eh)",
+  "files": [
+    {
+      "file": "Au_1s1_2.csv",
+      "orbital": "1s1/2",
+      "n": 1,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -2975.309,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000422225086967
+    },
+    {
+      "file": "Au_2s1_2.csv",
+      "orbital": "2s1/2",
+      "n": 2,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -526.89562,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.00004172275238
+    },
+    {
+      "file": "Au_2p1_2.csv",
+      "orbital": "2p1/2",
+      "n": 2,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -506.30802,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000418424979438
+    },
+    {
+      "file": "Au_2p3_2.csv",
+      "orbital": "2p3/2",
+      "n": 2,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -438.12087,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.000041777747128
+    },
+    {
+      "file": "Au_3s1_2.csv",
+      "orbital": "3s1/2",
+      "n": 3,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -125.0342,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000406508609985
+    },
+    {
+      "file": "Au_3p1_2.csv",
+      "orbital": "3p1/2",
+      "n": 3,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -115.58642,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000407601861956
+    },
+    {
+      "file": "Au_3p3_2.csv",
+      "orbital": "3p3/2",
+      "n": 3,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -100.47497,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000405585557797
+    },
+    {
+      "file": "Au_3d3_2.csv",
+      "orbital": "3d3/2",
+      "n": 3,
+      "l": 2,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -84.554163,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000408493661102
+    },
+    {
+      "file": "Au_3d5_2.csv",
+      "orbital": "3d5/2",
+      "n": 3,
+      "l": 2,
+      "two_j": 5,
+      "occupation": 6.0,
+      "eigenvalue_Eh": -81.285275,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000408616508356
+    },
+    {
+      "file": "Au_4s1_2.csv",
+      "orbital": "4s1/2",
+      "n": 4,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -27.485466,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000387177933463
+    },
+    {
+      "file": "Au_4p1_2.csv",
+      "orbital": "4p1/2",
+      "n": 4,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -23.400902,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000386839936912
+    },
+    {
+      "file": "Au_4p3_2.csv",
+      "orbital": "4p3/2",
+      "n": 4,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -19.753435,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000384527146255
+    },
+    {
+      "file": "Au_4d3_2.csv",
+      "orbital": "4d3/2",
+      "n": 4,
+      "l": 2,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -12.994726,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000383409845333
+    },
+    {
+      "file": "Au_4d5_2.csv",
+      "orbital": "4d5/2",
+      "n": 4,
+      "l": 2,
+      "two_j": 5,
+      "occupation": 6.0,
+      "eigenvalue_Eh": -12.308288,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000382912629213
+    },
+    {
+      "file": "Au_4f5_2.csv",
+      "orbital": "4f5/2",
+      "n": 4,
+      "l": 3,
+      "two_j": 5,
+      "occupation": 6.0,
+      "eigenvalue_Eh": -3.5740626,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000380836904763
+    },
+    {
+      "file": "Au_4f7_2.csv",
+      "orbital": "4f7/2",
+      "n": 4,
+      "l": 3,
+      "two_j": 7,
+      "occupation": 8.0,
+      "eigenvalue_Eh": -3.4254746,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000380016559074
+    },
+    {
+      "file": "Au_5s1_2.csv",
+      "orbital": "5s1/2",
+      "n": 5,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -4.2406429,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000346405958482
+    },
+    {
+      "file": "Au_5p1_2.csv",
+      "orbital": "5p1/2",
+      "n": 5,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2.0,
+      "eigenvalue_Eh": -2.8916866,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000340678057922
+    },
+    {
+      "file": "Au_5p3_2.csv",
+      "orbital": "5p3/2",
+      "n": 5,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -2.2564953,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.000033316005047
+    },
+    {
+      "file": "Au_5d3_2.csv",
+      "orbital": "5d3/2",
+      "n": 5,
+      "l": 2,
+      "two_j": 3,
+      "occupation": 4.0,
+      "eigenvalue_Eh": -0.44717812,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.000030565677223
+    },
+    {
+      "file": "Au_5d5_2.csv",
+      "orbital": "5d5/2",
+      "n": 5,
+      "l": 2,
+      "two_j": 5,
+      "occupation": 6.0,
+      "eigenvalue_Eh": -0.38357363,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.0000300943105513
+    },
+    {
+      "file": "Au_6s1_2.csv",
+      "orbital": "6s1/2",
+      "n": 6,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 1.0,
+      "eigenvalue_Eh": -0.30576214,
+      "radial_points": 1200,
+      "radial_norm_integral": 1.00002280572623
+    }
+  ]
+}

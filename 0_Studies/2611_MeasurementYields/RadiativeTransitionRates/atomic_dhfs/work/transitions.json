@@ -1,0 +1,103 @@
+{
+  "element": "Gold",
+  "symbol": "Au",
+  "Z": 79,
+  "vacancy": "K",
+  "vacancy_orbital": "1s1/2",
+  "model": "neutral-atom DHFS, Slater exchange alpha=1.5",
+  "warning": "Vacancy is not removed from the neutral DHFS self-consistent configuration.",
+  "transitions": [
+    {
+      "from": "2p1/2",
+      "to": "1s1/2",
+      "donor_occupation": 2.0,
+      "photon_energy_eV": 67184.9393085029,
+      "radial_integral_au": 0.013873951651738518,
+      "angular_reduced_C1": -0.816496580927726,
+      "line_strength_au": 0.00012832435628985195,
+      "oscillator_strength_absorption": 0.10561098714583789,
+      "einstein_A_s-1": 2.0685332703500704e+16
+    },
+    {
+      "from": "2p3/2",
+      "to": "1s1/2",
+      "donor_occupation": 4.0,
+      "photon_energy_eV": 69040.40618416602,
+      "radial_integral_au": 0.013611278350782496,
+      "angular_reduced_C1": 1.1547005383792515,
+      "line_strength_au": 0.000247022531123307,
+      "oscillator_strength_absorption": 0.20891421126953671,
+      "einstein_A_s-1": 2.1604997165915176e+16
+    },
+    {
+      "from": "3p1/2",
+      "to": "1s1/2",
+      "donor_occupation": 2.0,
+      "photon_energy_eV": 77817.01568075332,
+      "radial_integral_au": 0.0047391106296241995,
+      "angular_reduced_C1": -0.816496580927726,
+      "line_strength_au": 1.4972779706544717e-05,
+      "oscillator_strength_absorption": 0.014272665404057234,
+      "einstein_A_s-1": 3750280723378068.0
+    },
+    {
+      "from": "3p3/2",
+      "to": "1s1/2",
+      "donor_occupation": 4.0,
+      "photon_energy_eV": 78228.21918344025,
+      "radial_integral_au": 0.005201285613777841,
+      "angular_reduced_C1": 1.1547005383792515,
+      "line_strength_au": 3.607116271478977e-05,
+      "oscillator_strength_absorption": 0.034566202024714936,
+      "einstein_A_s-1": 4589423194478089.0
+    },
+    {
+      "from": "4p1/2",
+      "to": "1s1/2",
+      "donor_occupation": 2.0,
+      "photon_energy_eV": 80325.51141733781,
+      "radial_integral_au": 0.0021802315802595517,
+      "angular_reduced_C1": -0.816496580927726,
+      "line_strength_au": 3.168939829040708e-06,
+      "oscillator_strength_absorption": 0.003118139714473334,
+      "einstein_A_s-1": 872995729956644.4
+    },
+    {
+      "from": "4p3/2",
+      "to": "1s1/2",
+      "donor_occupation": 4.0,
+      "photon_energy_eV": 80424.7640506943,
+      "radial_integral_au": 0.0024276465412465006,
+      "angular_reduced_C1": 1.1547005383792515,
+      "line_strength_au": 7.857956972301464e-06,
+      "oscillator_strength_absorption": 0.007741542819672048,
+      "einstein_A_s-1": 1086392267094888.1
+    },
+    {
+      "from": "5p1/2",
+      "to": "1s1/2",
+      "donor_occupation": 2.0,
+      "photon_energy_eV": 80883.59559918937,
+      "radial_integral_au": 0.0009064828355310388,
+      "angular_reduced_C1": -0.816496580927726,
+      "line_strength_au": 5.478074207415949e-07,
+      "oscillator_strength_absorption": 0.0005427707539404383,
+      "einstein_A_s-1": 154080218975345.8
+    },
+    {
+      "from": "5p3/2",
+      "to": "1s1/2",
+      "donor_occupation": 4.0,
+      "photon_energy_eV": 80900.88003499375,
+      "radial_integral_au": 0.0009907431712865744,
+      "angular_reduced_C1": 1.1547005383792515,
+      "line_strength_au": 1.3087627086013044e-06,
+      "oscillator_strength_absorption": 0.001297006749621688,
+      "einstein_A_s-1": 184173983843709.3
+    }
+  ],
+  "wavefunction_directory": "C:\\Users\\schum\\Documents\\GitHub\\IBA-Bonn\\0_Studies\\2611_MeasurementYields\\RadiativeTransitionRates\\atomic_dhfs\\work\\wavefunctions",
+  "wavefunction_manifest": "C:\\Users\\schum\\Documents\\GitHub\\IBA-Bonn\\0_Studies\\2611_MeasurementYields\\RadiativeTransitionRates\\atomic_dhfs\\work\\wavefunctions\\manifest.json",
+  "number_of_exported_orbitals": 22,
+  "workdir": "C:\\Users\\schum\\Documents\\GitHub\\IBA-Bonn\\0_Studies\\2611_MeasurementYields\\RadiativeTransitionRates\\atomic_dhfs\\work"
+}

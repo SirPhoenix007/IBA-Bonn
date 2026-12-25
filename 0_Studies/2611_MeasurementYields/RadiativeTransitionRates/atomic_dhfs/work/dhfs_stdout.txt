@@ -1,0 +1,100 @@
+
+  PROGRAM DHFS.  Gold, Z=79. Neutral atom.                                   
+  -------------
+
+  Element:  Z =  79,   Au,         Gold
+  Atomic weight = 1.9696650E+02 g/mol
+  Ground state configuration:
+   (1s1/2)2  (2s1/2)2  (2p1/2)2  (2p3/2)4  (3s1/2)2
+   (3p1/2)2  (3p3/2)4  (3d3/2)4  (3d5/2)6  (4s1/2)2
+   (4p1/2)2  (4p3/2)4  (4d3/2)4  (4d5/2)6  (5s1/2)2
+   (5p1/2)2  (5p3/2)4  (4f5/2)6  (4f7/2)8  (5d3/2)4
+   (5d5/2)6  (6s1/2)1
+  
+
+  Element: Au (        Gold),   Z = 79
+
+    Number of shells =  22
+  Shell:  1s 1/2  ( 10001),  q = 2.000
+  Shell:  2s 1/2  ( 20001),  q = 2.000
+  Shell:  2p 1/2  ( 20101),  q = 2.000
+  Shell:  2p 3/2  ( 20103),  q = 4.000
+  Shell:  3s 1/2  ( 30001),  q = 2.000
+  Shell:  3p 1/2  ( 30101),  q = 2.000
+  Shell:  3p 3/2  ( 30103),  q = 4.000
+  Shell:  3d 3/2  ( 30203),  q = 4.000
+  Shell:  3d 5/2  ( 30205),  q = 6.000
+  Shell:  4s 1/2  ( 40001),  q = 2.000
+  Shell:  4p 1/2  ( 40101),  q = 2.000
+  Shell:  4p 3/2  ( 40103),  q = 4.000
+  Shell:  4d 3/2  ( 40203),  q = 4.000
+  Shell:  4d 5/2  ( 40205),  q = 6.000
+  Shell:  4f 5/2  ( 40305),  q = 6.000
+  Shell:  4f 7/2  ( 40307),  q = 8.000
+  Shell:  5s 1/2  ( 50001),  q = 2.000
+  Shell:  5p 1/2  ( 50101),  q = 2.000
+  Shell:  5p 3/2  ( 50103),  q = 4.000
+  Shell:  5d 3/2  ( 50203),  q = 4.000
+  Shell:  5d 5/2  ( 50205),  q = 6.000
+  Shell:  6s 1/2  ( 60001),  q = 1.000
+
+  Atomic weight = 1.969666E+02 g/mol
+  Nuclear density model: Fermi
+
+  Exchange parameter, ALPHA = 1.500000E+00 (Slater)
+
+  Asymptotic boundary conditions
+  Outer radius (infinity) = 7.500000E+01 au
+
+  Number of radial grid points = 1200
+ 
+  NITER =   1,  CHI = 6.79666E-01,  W = 2.500E-02
+  NITER =   2,  CHI = 6.54497E-01,  W = 5.000E-02
+  NITER =   3,  CHI = 6.12884E-01,  W = 7.500E-02
+  NITER =   4,  CHI = 5.54336E-01,  W = 1.000E-01
+  NITER =   5,  CHI = 4.75876E-01,  W = 1.250E-01
+  NITER =   6,  CHI = 3.83072E-01,  W = 1.500E-01
+  NITER =   7,  CHI = 2.85777E-01,  W = 1.750E-01
+  NITER =   8,  CHI = 2.04348E-01,  W = 2.000E-01
+  NITER =   9,  CHI = 1.42130E-01,  W = 2.250E-01
+  NITER =  10,  CHI = 1.01168E-01,  W = 2.500E-01
+  NITER =  11,  CHI = 7.29955E-02,  W = 2.750E-01
+  NITER =  12,  CHI = 5.22409E-02,  W = 3.000E-01
+  NITER =  13,  CHI = 3.58716E-02,  W = 3.250E-01
+  NITER =  14,  CHI = 2.36130E-02,  W = 3.500E-01
+  NITER =  15,  CHI = 1.51646E-02,  W = 3.750E-01
+  NITER =  16,  CHI = 9.38313E-03,  W = 4.000E-01
+  NITER =  17,  CHI = 5.53375E-03,  W = 4.250E-01
+  NITER =  18,  CHI = 3.11217E-03,  W = 4.500E-01
+  NITER =  19,  CHI = 1.66803E-03,  W = 4.750E-01
+  NITER =  20,  CHI = 8.50710E-04,  W = 5.000E-01
+  NITER =  21,  CHI = 4.32878E-04,  W = 5.000E-01
+  NITER =  22,  CHI = 2.19898E-04,  W = 5.000E-01
+  NITER =  23,  CHI = 1.11572E-04,  W = 5.000E-01
+  NITER =  24,  CHI = 5.65641E-05,  W = 5.000E-01
+  NITER =  25,  CHI = 2.86635E-05,  W = 5.000E-01
+  NITER =  26,  CHI = 1.45228E-05,  W = 5.000E-01
+  NITER =  27,  CHI = 7.35876E-06,  W = 5.000E-01
+  NITER =  28,  CHI = 3.72976E-06,  W = 5.000E-01
+  NITER =  29,  CHI = 1.89123E-06,  W = 5.000E-01
+  NITER =  30,  CHI = 9.59509E-07,  W = 5.000E-01
+  NITER =  31,  CHI = 4.87113E-07,  W = 5.000E-01
+  NITER =  32,  CHI = 2.47464E-07,  W = 5.000E-01
+  NITER =  33,  CHI = 1.25808E-07,  W = 5.000E-01
+  NITER =  34,  CHI = 6.40026E-08,  W = 5.000E-01
+  NITER =  35,  CHI = 3.25932E-08,  W = 5.000E-01
+  NITER =  36,  CHI = 1.66131E-08,  W = 5.000E-01
+  NITER =  37,  CHI = 8.45657E-09,  W = 5.000E-01
+  NITER =  38,  CHI = 4.34511E-09,  W = 5.000E-01
+  NITER =  39,  CHI = 2.17653E-09,  W = 5.000E-01
+  NITER =  40,  CHI = 1.16783E-09,  W = 5.000E-01
+  NITER =  41,  CHI = 5.25277E-10,  W = 5.000E-01
+
+
+     Total binding energy = -1.903500E+04 Eh = -5.179686E+05 eV
+
+           Kinetic energy =  2.204461E+04 Eh =  5.998645E+05 eV
+         Potential energy = -4.107961E+04 Eh = -1.117833E+06 eV
+
+  **** Self-consistent calculation completed.
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
