@@ -1,0 +1,67 @@
+{
+  "element": "Fe",
+  "Z": 26,
+  "note": "Illustrative neutral jj configuration. Replace with a vetted configuration for precision work.",
+  "occupations": [
+    {
+      "n": 1,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 2,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 2,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 2,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4
+    },
+    {
+      "n": 3,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 3,
+      "l": 1,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 3,
+      "l": 1,
+      "two_j": 3,
+      "occupation": 4
+    },
+    {
+      "n": 4,
+      "l": 0,
+      "two_j": 1,
+      "occupation": 2
+    },
+    {
+      "n": 3,
+      "l": 2,
+      "two_j": 3,
+      "occupation": 2.4
+    },
+    {
+      "n": 3,
+      "l": 2,
+      "two_j": 5,
+      "occupation": 3.6
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+[
+ {
+  "check": "hydrogenic eigenvalues Z=1",
+  "value": 3.1776702602570595e-08,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "gauge agreement H-like Z=1",
+  "value": -1.7813044261849598e-08,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "hydrogenic eigenvalues Z=26",
+  "value": 8.119507510784274e-09,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "gauge agreement H-like Z=26",
+  "value": 3.212207455582927e-08,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "hydrogenic eigenvalues Z=79",
+  "value": 7.328229800762642e-09,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "gauge agreement H-like Z=79",
+  "value": -1.3788275077253331e-08,
+  "limit": 1e-06,
+  "passed": true
+ },
+ {
+  "check": "H 2p-1s rate",
+  "value": -1.148174893372822e-05,
+  "limit": 0.0002,
+  "passed": true
+ },
+ {
+  "check": "Ar norm",
+  "value": 8.16723193519664e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Ar orthogonality",
+  "value": 8.16785284763269e-09,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Ar frozen gauge",
+  "value": 7.979725857865105e-08,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Fe norm",
+  "value": 6.921685657967913e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Fe orthogonality",
+  "value": 1.697861353767982e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Fe frozen gauge",
+  "value": 1.3397086484623344e-07,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Au norm",
+  "value": 9.591833727284893e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Au orthogonality",
+  "value": 2.665503697624194e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Au frozen gauge",
+  "value": 9.189339711390687e-08,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Fe grid eigenvalues",
+  "value": 3.841475237909009e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Fe grid dSCF energy (eV)",
+  "value": 0.0,
+  "limit": 0.2,
+  "passed": true
+ },
+ {
+  "check": "Fe grid rate",
+  "value": -1.800673231633354e-07,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Fe rmax rate",
+  "value": 1.0425829088944738e-08,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Au grid eigenvalues",
+  "value": 2.2824752088368427e-08,
+  "limit": 1e-05,
+  "passed": true
+ },
+ {
+  "check": "Au grid dSCF energy (eV)",
+  "value": 0.0,
+  "limit": 0.2,
+  "passed": true
+ },
+ {
+  "check": "Au grid rate",
+  "value": -7.851426397920136e-08,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Au rmax rate",
+  "value": 5.1489406960314454e-08,
+  "limit": 0.0001,
+  "passed": true
+ },
+ {
+  "check": "Fe KL2 frozen rate vs Scofield",
+  "value": -0.041891207551731036,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Fe KL2 relaxed rate vs Scofield",
+  "value": 0.046973406316718425,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Fe KL2 relaxed energy vs tabulated (rel.)",
+  "value": 0.0014291711275433716,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Fe KL3 frozen rate vs Scofield",
+  "value": -0.04169944907776224,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Fe KL3 relaxed rate vs Scofield",
+  "value": 0.04785230546054131,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Fe KL3 relaxed energy vs tabulated (rel.)",
+  "value": 0.0013466350264557114,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Cu KL2 frozen rate vs Scofield",
+  "value": -0.03715190207636443,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Cu KL2 relaxed rate vs Scofield",
+  "value": 0.0405334354720408,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Cu KL2 relaxed energy vs tabulated (rel.)",
+  "value": 0.0017443451606198312,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Cu KL3 frozen rate vs Scofield",
+  "value": -0.03617105548042476,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Cu KL3 relaxed rate vs Scofield",
+  "value": 0.04230874441561938,
+  "limit": 0.03,
+  "passed": false
+ },
+ {
+  "check": "Cu KL3 relaxed energy vs tabulated (rel.)",
+  "value": 0.0018160704126803928,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Ag KL2 frozen rate vs Scofield",
+  "value": -0.01723910183637478,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Ag KL2 relaxed rate vs Scofield",
+  "value": 0.027473615430975595,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Ag KL2 relaxed energy vs tabulated (rel.)",
+  "value": 0.0031242310938635054,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Ag KL3 frozen rate vs Scofield",
+  "value": -0.019582447993471197,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Ag KL3 relaxed rate vs Scofield",
+  "value": 0.02617242238479256,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Ag KL3 relaxed energy vs tabulated (rel.)",
+  "value": 0.0032172364342295534,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Au KL2 frozen rate vs Scofield",
+  "value": -0.008514323898056841,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Au KL2 relaxed rate vs Scofield",
+  "value": 0.016453100966510537,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Au KL2 relaxed energy vs tabulated (rel.)",
+  "value": 0.0056339488177719055,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Au KL3 frozen rate vs Scofield",
+  "value": -0.011643916540812094,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Au KL3 relaxed rate vs Scofield",
+  "value": 0.015632972348842644,
+  "limit": 0.03,
+  "passed": true
+ },
+ {
+  "check": "Au KL3 relaxed energy vs tabulated (rel.)",
+  "value": 0.005774696280719915,
+  "limit": 0.01,
+  "passed": true
+ },
+ {
+  "check": "Li first ionization energy (rel.)",
+  "value": -0.04874018497855637,
+  "limit": 0.1,
+  "passed": true
+ },
+ {
+  "check": "Ne first ionization energy (rel.)",
+  "value": -0.10891381247902576,
+  "limit": 0.1,
+  "passed": false
+ },
+ {
+  "check": "Na first ionization energy (rel.)",
+  "value": -0.09370867451206044,
+  "limit": 0.1,
+  "passed": true
+ },
+ {
+  "check": "Ar first ionization energy (rel.)",
+  "value": -0.08798171513791908,
+  "limit": 0.1,
+  "passed": true
+ },
+ {
+  "check": "Na D 3p1/2 rate",
+  "value": -0.12877808458927875,
+  "limit": 0.1,
+  "passed": false
+ },
+ {
+  "check": "Na D 3p3/2 rate",
+  "value": -0.12921367335832945,
+  "limit": 0.1,
+  "passed": false
+ },
+ {
+  "check": "Al KM3/KM2 statistical ratio",
+  "value": -0.0062895030158161,
+  "limit": 0.02,
+  "passed": true
+ }
+]
