@@ -7,6 +7,8 @@ lazy import matplotlib.pyplot as plt
 lazy import time
 lazy import tqdm
 lazy import math
+lazy import json
+lazy import pathlib
 lazy import mendeleev as md
 lazy from functools import wraps, lru_cache
 lazy from scipy import integrate
@@ -122,6 +124,11 @@ def rho_LJ(r, N, c1, lambda_value):
     
     x = np.sqrt(r/lambda_value)
     return N/(4 * np.pi * lambda_value**3 * P0(c1)) * np.exp(-x) * (1 + c1*x)**3 / x**3
+
+#########
+# DHFS Wavefunction Radial Electron Density
+#########
+#TODO IMPLEMENT QM RHO FROM FILE
 
 #########
 # ARB Correction Term

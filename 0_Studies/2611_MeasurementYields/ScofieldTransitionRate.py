@@ -71,7 +71,30 @@ def kappa_back(kappa:int):
     j = np.abs(kappa) - 1/2
     
     return l,j
-        
+
+def read_dhfs_files(topdir:str):
+    '''
+    topdir: path to "work"
+    '''
+    file_data_base = {}
+    file_path = pathlib.Path(topdir)
+    for element in os.listdir(file_path/ "wavefunctions"):
+        element_path = pathlib.Path(f"wavefunctions/{element}")
+        print(element)
+        for run in os.listdir(file_path/element_path):
+            run_path = file_path / element_path / f"{run}"
+            print(run_path)
+            # With comparison.json file renew
+            # cf = json.loads((run / "comparison.json").read_text())
+            # file_data_base[run] = {'element':   element,
+            #                        'vacancy':   cf['vacancy'],
+            #                        'v_orbital': cf['vacancy_orbital'],
+            #                        'orbitals':  cf['settings']['orbitals'],
+            #                        'path':      element_path/f"{run}"}
+    
+
+
+
 
 def load_dhfs_data(workdir:str,
                    donor:str='2p3/2', vacancy:str='1s1/2',
@@ -259,28 +282,22 @@ def calculate_scofield(workdir:str,
 
 
 if __name__ == "__main__":
-    # Todo()
-    workdir = "./RadiativeTransitionRates/atomic_dhfs_v3/work/wavefunctions/Fe/261227_201841"
-    # calculate_scofield(workdir, setup='final-hole')
-    Ka1, Ka1_data = calculate_scofield(workdir, donor='2p3/2', setup='final-hole')
-    Ka2, Ka2_data = calculate_scofield(workdir, donor='2p1/2', setup='final-hole')
-    kalpha = "K\u03B1"
-    kbeta = "K\u03B2"
-    print('='*20 + f'Fe {kbeta}/{kalpha}' + '='*20)
-    print('Transition Rate:'.ljust(20), Ka2/Ka1)
-    print('Scofield 1969:'.ljust(20), 0.1196/0.2341)
-    print('Line Strength:'.ljust(20), Ka2_data['line_strength']/Ka1_data['line_strength'])
-    print('Einstein A_coeff:'.ljust(20), Ka2_data['einstein_A']/Ka1_data['einstein_A'])
-    print('XrayDB:'.ljust(20), 0.29402/0.58028)
-    # calculate_scofield(workdir, donor='2p3/2', setup='frozen')
-    # print(0.2341)
-    print('='*48)
-    # workdir = "./RadiativeTransitionRates/atomic_dhfs_v3/work/wavefunctions/Fe/261228_171427"
-    # calculate_scofield(workdir, donor='3d5/2', vacancy='2p3/2', setup='frozen')
-    # print('< 0.0046')
-    # donor = "3p3/2"
-    # vacancy = "1s1/2"
-    # data = load_dhfs_data(workdir, donor, vacancy)
-    # for r in range(len(data['r_in_unit_a0'])):
-    #     print(data['r_in_unit_a0'][r+1] - data['r_in_unit_a0'][r])
+    # # Todo()
+    # workdir = "./RadiativeTransitionRates/atomic_dhfs_v3/work/wavefunctions/Fe/261227_201841"
+    # # calculate_scofield(workdir, setup='final-hole')
+    # Ka1, Ka1_data = calculate_scofield(workdir, donor='2p3/2', setup='final-hole')
+    # Ka2, Ka2_data = calculate_scofield(workdir, donor='2p1/2', setup='final-hole')
+    # kalpha = "K\u03B1"
+    # kbeta = "K\u03B2"
+    # print('='*20 + f'Fe {kbeta}/{kalpha}' + '='*20)
+    # print('Transition Rate:'.ljust(20), Ka2/Ka1)
+    # print('Scofield 1969:'.ljust(20), 0.1196/0.2341)
+    # print('Line Strength:'.ljust(20), Ka2_data['line_strength']/Ka1_data['line_strength'])
+    # print('Einstein A_coeff:'.ljust(20), Ka2_data['einstein_A']/Ka1_data['einstein_A'])
+    # print('XrayDB:'.ljust(20), 0.29402/0.58028)
+    # # calculate_scofield(workdir, donor='2p3/2', setup='frozen')
+    # # print(0.2341)
+    # print('='*48)
     # wf_plot(data)
+    directory = "./RadiativeTransitionRates/atomic_dhfs_v3/work"
+    read_dhfs_files(directory)

@@ -1,0 +1,109 @@
+{
+ "k_shell": {
+  "rate_source": "J. H. Scofield, Phys. Rev. A 9, 1041 (1974), Table I, as distributed in fisx 1.3.2 (fisx_data/KShellRates.dat); entries between tabulated Z may be interpolated there",
+  "energy_source": "xraylib 4.3.0 LineEnergy (tabulated experimental/evaluated line energies)",
+  "elements": {
+   "18": {
+    "total_width_eV": 0.07824,
+    "fraction": {
+     "KL2": 0.30419,
+     "KL3": 0.60327,
+     "KM2": 0.03119,
+     "KM3": 0.06135
+    },
+    "line_energy_eV": {
+     "KL2": 2955.3,
+     "KL3": 2957.4,
+     "KM2": 3190.1,
+     "KM3": 3190.2
+    }
+   },
+   "26": {
+    "total_width_eV": 0.4188,
+    "fraction": {
+     "KL2": 0.29799,
+     "KL3": 0.58357,
+     "KM2": 0.03988,
+     "KM3": 0.07856
+    },
+    "line_energy_eV": {
+     "KL2": 6390.9,
+     "KL3": 6403.9,
+     "KM2": 7058.0,
+     "KM3": 7058.0
+    }
+   },
+   "29": {
+    "total_width_eV": 0.6743,
+    "fraction": {
+     "KL2": 0.29913,
+     "KL3": 0.58283,
+     "KM2": 0.03989,
+     "KM3": 0.07816
+    },
+    "line_energy_eV": {
+     "KL2": 8027.9,
+     "KL3": 8047.8,
+     "KM2": 8905.3,
+     "KM3": 8905.3
+    }
+   },
+   "47": {
+    "total_width_eV": 5.5811,
+    "fraction": {
+     "KL2": 0.2865,
+     "KL3": 0.54111,
+     "KM2": 0.04997,
+     "KM3": 0.09729
+    },
+    "line_energy_eV": {
+     "KL2": 21990.3,
+     "KL3": 22162.9,
+     "KM2": 24911.6,
+     "KM3": 24942.6
+    }
+   },
+   "79": {
+    "total_width_eV": 49.68,
+    "fraction": {
+     "KL2": 0.29147,
+     "KL3": 0.49597,
+     "KM2": 0.05636,
+     "KM3": 0.1089
+    },
+    "line_energy_eV": {
+     "KL2": 66991.3,
+     "KL3": 68806.2,
+     "KM2": 77577.1,
+     "KM3": 77981.9
+    }
+   }
+  }
+ },
+ "sodium_D": {
+  "source": "NIST Handbook of Basic Atomic Spectroscopic Data, https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3_a.htm",
+  "lines": {
+   "3p1/2": {
+    "wavelength_A": 5895.924,
+    "A_s-1": 61400000.0
+   },
+   "3p3/2": {
+    "wavelength_A": 5889.95,
+    "A_s-1": 61600000.0
+   }
+  }
+ },
+ "ionization_energy_eV": {
+  "source": "mendeleev ionenergies[1]",
+  "values": {
+   "Li": 5.391714996,
+   "Ne": 21.564541,
+   "Na": 5.13907696,
+   "Ar": 15.7596119
+  }
+ },
+ "hydrogen_2p_1s_A_s-1": {
+  "source": "textbook value for 1H including reduced mass",
+  "value": 626490000.0
+ }
+}

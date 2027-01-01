@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+sympy>=1.12
+mendeleev>=0.15
+pytest>=7  # tests only
+xraylib  # optional: --energy-source xraylib
+xraydb   # optional: --energy-source xraydb
