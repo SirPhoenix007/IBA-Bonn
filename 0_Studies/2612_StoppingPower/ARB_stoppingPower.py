@@ -235,16 +235,16 @@ def check_alpha_in_Si(E0=1.0, d_um=1.0, Z2=14):
 #TODO effective charge of the moving ion?
 
 if __name__ == "__main__":
-    # #Test K+ Jensen Values
-    # Z = 37
-    # N = 37
-    # c1, L = lambda_calculation(Z,N)
-    # s = np.linspace(1e-6, 40, 400001) # s = x = sqrt(r/lambda)
-    # r = L * s**2
-    # total_Q = integrate.quad(lambda r: 4 * np.pi * r**2 * rho_LJ(r, N, c1, L), s[0], s[-1])
-    # print(total_Q)
-    # plt.plot(r, 4*np.pi*r**2*rho_LJ(r, N, c1, L)) #x-axis: r in a_0, y-axis in electrons/a_0
-    # plt.xlim(-0.1,6)
-    # plt.show()
-    check_alpha_in_Si(E0=30.0)
+    #Test K+ Jensen Values
+    Z = 37
+    N = 37
+    c1, L = lambda_calculation(Z,N)
+    s = np.linspace(1e-6, 40, 400001) # s = x = sqrt(r/lambda)
+    r = L * s**2
+    total_Q = integrate.quad(lambda r: 4 * np.pi * r**2 * rho_LJ(r, N, c1, L), s[0], s[-1])
+    print(total_Q)
+    plt.plot(r, 4*np.pi*r**2*rho_LJ(r, N, c1, L)) #x-axis: r in a_0, y-axis in electrons/a_0
+    plt.xlim(-0.1,6)
+    plt.show()
+    # check_alpha_in_Si(E0=30.0)
     # print(602.3/579.7)
